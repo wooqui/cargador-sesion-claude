@@ -6,5 +6,6 @@
   "homepage": "https://github.com/wooqui/cargador-sesion-claude",
   "repository": "https://github.com/wooqui/cargador-sesion-claude",
   "keywords": ["cargador", "animación", "sesión", "claude-code", "desktop"],
+  "license": "MIT",
   "types": "./types/index.d.ts"
 }

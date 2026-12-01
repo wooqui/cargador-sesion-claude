@@ -56,3 +56,7 @@ claude plugin test .
 ```
 claude plugin uninstall pulso-trabajando@cargador-sesion-claude
 ```
+
+## Licencia
+
+MIT. Úsalo, cámbialo y compártelo libremente; el texto completo está en [LICENSE](LICENSE).
