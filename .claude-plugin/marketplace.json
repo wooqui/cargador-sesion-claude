@@ -1,0 +1,14 @@
+{
+  "name": "cargador-sesion-claude",
+  "owner": { "name": "Wooqui" },
+  "metadata": {
+    "description": "Animación de carga para la app de escritorio de Claude Code, visible desde lejos."
+  },
+  "plugins": [
+    {
+      "name": "pulso-trabajando",
+      "source": "./",
+      "description": "Animación de carga para sesiones de Claude Code: una línea láser naranja de lado a lado sobre la caja de texto mientras Claude trabaja."
+    }
+  ]
+}
