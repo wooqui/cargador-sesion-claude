@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
-import type { PulsoSegundoPlano } from '../types'
+import type { PulsoTarea } from '../types'
 
 import { esTrabajoReal } from './tareas'
 
@@ -16,10 +16,11 @@ import { esTrabajoReal } from './tareas'
 
 const PANEL_ANTERIOR = 'pulso'
 
-const segundoPlano = atom({ plugin: 'pulso-trabajando', key: 'segundoPlano' } as const, {
-  cantidad: 0,
-  tipos: [],
-} as PulsoSegundoPlano)
+// La forma va con etiqueta: lo que guardó una versión anterior (un conteo ya
+// hecho) se descarta al recargar, en vez de seguir mostrándose.
+const segundoPlano = atom({ plugin: 'pulso-trabajando', key: 'segundoPlano' } as const, [] as PulsoTarea[], {
+  shape: 'tareas-2',
+})
 
 // ---------- La línea láser de neón ----------
 
@@ -127,8 +128,9 @@ const NOMBRE_TIPO: Record<string, string> = {
   workflow: 'flujo',
 }
 
-function describirSegundoPlano({ cantidad, tipos }: PulsoSegundoPlano): string {
-  const unicos = [...new Set(tipos.map(t => NOMBRE_TIPO[t] ?? t))]
+function describirSegundoPlano(tareas: PulsoTarea[]): string {
+  const cantidad = tareas.length
+  const unicos = [...new Set(tareas.map(t => NOMBRE_TIPO[t.type] ?? t.type))]
   const base = `${cantidad === 1 ? '1 tarea' : `${cantidad} tareas`} en segundo plano`
 
   return unicos.length > 0 ? `${base} · ${unicos.join(', ')}` : base
@@ -156,10 +158,10 @@ export const register: Register = on => {
 
   // Al terminar cada respuesta, el motor dice qué trabajo sigue en curso.
   on('classic.Stop', async ($, e, next) => {
-    // Solo el trabajo real: fuera las vigilancias de artefactos (ver tareas.ts).
-    const tareas = (e.background_tasks ?? []).filter(esTrabajoReal)
+    // Se guarda todo lo que reporta la app; el filtro se aplica al dibujar.
+    const tareas = (e.background_tasks ?? []).map(t => ({ type: t.type, status: t.status, description: t.description }))
 
-    await update($, segundoPlano, () => ({ cantidad: tareas.length, tipos: tareas.map(t => t.type) }))
+    await update($, segundoPlano, () => tareas)
 
     return next(e)
   }).catch(($, e, next) => next(e))
@@ -199,9 +201,10 @@ export const register: Register = on => {
       )
     }
 
-    const pendiente = await read($, segundoPlano)
+    // Solo el trabajo real: fuera las vigilancias de artefactos (ver tareas.ts).
+    const pendiente = (await read($, segundoPlano)).filter(esTrabajoReal)
 
-    if (pendiente.cantidad === 0) {
+    if (pendiente.length === 0) {
       return next(e)
     }
 
