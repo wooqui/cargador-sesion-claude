@@ -48,7 +48,7 @@ claude plugin test .
 - Está pensado para la app de escritorio en modo oscuro. En la terminal no dibuja la línea y deja el cargador de siempre.
 - La franja tapa el gris de la app con márgenes negativos dentro del flujo normal. No uses capas superpuestas (`position="absolute"`): con ellas la app no dibuja la fila.
 - La app no muestra fondos de ventana puestos por un plugin, y a la fila del cargador solo le da una línea de alto. Por eso la animación va encima de la caja de texto.
-- El punto de segundo plano se actualiza cada vez que Claude termina una respuesta.
+- El punto de segundo plano se actualiza cada vez que Claude termina una respuesta. Solo cuenta trabajo real (comandos, subagentes, monitores). La app también registra como tareas las vigilancias de los artefactos publicados en la sesión («live updates for artifact…»); esas nunca terminan, así que el punto no las cuenta.
 - El movimiento es lento y sin destellos. Con movimiento reducido, la línea queda quieta.
 
 ## Quitarlo

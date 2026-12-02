@@ -3,6 +3,8 @@ import type { Register } from 'claude-code'
 
 import type { PulsoSegundoPlano } from '../types'
 
+import { esTrabajoReal } from './tareas'
+
 // Dos señales para ver desde lejos si Claude está trabajando, sin tocar el
 // cargador propio de Claude (los puntitos con «Trabajando…» se quedan igual):
 // 1. Mientras corre un turno, una línea láser de neón líquida ondula de lado a
@@ -154,7 +156,8 @@ export const register: Register = on => {
 
   // Al terminar cada respuesta, el motor dice qué trabajo sigue en curso.
   on('classic.Stop', async ($, e, next) => {
-    const tareas = e.background_tasks ?? []
+    // Solo el trabajo real: fuera las vigilancias de artefactos (ver tareas.ts).
+    const tareas = (e.background_tasks ?? []).filter(esTrabajoReal)
 
     await update($, segundoPlano, () => ({ cantidad: tareas.length, tipos: tareas.map(t => t.type) }))
 

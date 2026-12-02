@@ -1,6 +1,6 @@
 {
   "name": "pulso-trabajando",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Mientras Claude trabaja, una línea láser de neón naranja ondula de lado a lado sobre la caja de texto (el cargador de Claude se queda igual). Si quedan tareas en segundo plano, un punto que respira.",
   "author": { "name": "Wooqui" },
   "homepage": "https://github.com/wooqui/cargador-sesion-claude",
